@@ -38,7 +38,7 @@ type ContactPayload = {
 const FIELD_LIMITS = {
   name: 120,
   email: 254,
-  phone: 30,
+  phone: 11,
   destination: 120,
   places: 500,
   travelFrom: 40,
@@ -236,7 +236,7 @@ export async function POST(request: Request) {
   const {
     name,
     email,
-    phone = '',
+     = '',
     destination,
     places = '',
     travelFrom = '',
