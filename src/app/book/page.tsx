@@ -1,7 +1,9 @@
+import { headers } from 'next/headers';
 import BookingForm from '@/components/BookingForm';
 import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
 import { getPlacesForRegion, regions } from '@/data';
+import { issueContactFormToken } from '@/lib/contact/form-guard';
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -34,6 +36,9 @@ type Props = {
 };
 
 export default async function BookPage({ searchParams }: Props) {
+  // Touch the request so the token is minted per visit, not at build time.
+  await headers();
+  const formToken = issueContactFormToken();
   const resolvedSearchParams = await searchParams;
   const raw = resolvedSearchParams?.region;
   const defaultRegion = (Array.isArray(raw) ? raw[0] : (raw ?? '')).trim();
@@ -64,6 +69,7 @@ export default async function BookPage({ searchParams }: Props) {
           <BookingForm
             regionOptions={regionOptions}
             defaultRegion={defaultRegion}
+            formToken={formToken}
           />
         </div>
       </section>

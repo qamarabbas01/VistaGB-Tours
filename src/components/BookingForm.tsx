@@ -12,9 +12,14 @@ import {
 type Props = {
   regionOptions: RegionFormOption[];
   defaultRegion?: string;
+  formToken: string;
 };
 
-export default function BookingForm({ regionOptions, defaultRegion }: Props) {
+export default function BookingForm({
+  regionOptions,
+  defaultRegion,
+  formToken,
+}: Props) {
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
   const [region, setRegion] = useState(
@@ -78,6 +83,7 @@ export default function BookingForm({ regionOptions, defaultRegion }: Props) {
           message: message.trim()
             ? `[Online booking request]\n${message}`
             : '[Online booking request]',
+          formToken,
         }),
       });
       const data = (await response.json()) as { error?: string };
