@@ -236,7 +236,7 @@ export async function POST(request: Request) {
   const {
     name,
     email,
-     = '',
+    phone = '',
     destination,
     places = '',
     travelFrom = '',
