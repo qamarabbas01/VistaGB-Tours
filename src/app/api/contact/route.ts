@@ -23,6 +23,7 @@ export const runtime = 'nodejs';
 type ContactPayload = {
   name: string;
   email: string;
+  phone: string;
   destination: string;
   places: string;
   travelFrom: string;
@@ -37,6 +38,7 @@ type ContactPayload = {
 const FIELD_LIMITS = {
   name: 120,
   email: 254,
+  phone: 30,
   destination: 120,
   places: 500,
   travelFrom: 40,
@@ -82,6 +84,7 @@ function buildEmailBody(inquiry: ContactPayload) {
   const lines = [
     `Name: ${inquiry.name}`,
     `Email: ${inquiry.email}`,
+    inquiry.phone ? `Phone: ${inquiry.phone}` : null,
     `Region: ${inquiry.destination}`,
     inquiry.places ? `Places: ${inquiry.places}` : null,
     `Travel dates: ${formatTravelDates(inquiry)}`,
@@ -98,6 +101,7 @@ function buildEmailHtml(inquiry: ContactPayload) {
   const rows = [
     ['Name', inquiry.name],
     ['Email', inquiry.email],
+    inquiry.phone ? ['Phone', inquiry.phone] : null,
     ['Region', inquiry.destination],
     inquiry.places ? ['Places', inquiry.places] : null,
     ['Travel dates', formatTravelDates(inquiry)],
@@ -232,6 +236,7 @@ export async function POST(request: Request) {
   const {
     name,
     email,
+    phone = '',
     destination,
     places = '',
     travelFrom = '',
@@ -246,6 +251,7 @@ export async function POST(request: Request) {
   if (
     typeof name !== 'string' ||
     typeof email !== 'string' ||
+    typeof phone !== 'string' ||
     typeof destination !== 'string' ||
     typeof duration !== 'string' ||
     typeof groupSize !== 'string' ||
@@ -265,6 +271,7 @@ export async function POST(request: Request) {
   if (
     tooLong(name, FIELD_LIMITS.name) ||
     tooLong(email, FIELD_LIMITS.email) ||
+    tooLong(phone, FIELD_LIMITS.phone) ||
     tooLong(destination, FIELD_LIMITS.destination) ||
     tooLong(places, FIELD_LIMITS.places) ||
     tooLong(travelFrom, FIELD_LIMITS.travelFrom) ||
@@ -319,6 +326,7 @@ export async function POST(request: Request) {
   const inquiry: ContactPayload = {
     name: name.trim(),
     email: normalizedEmail,
+    phone: phone.trim(),
     destination: destination.trim(),
     places: places.trim(),
     travelFrom: travelFrom.trim(),

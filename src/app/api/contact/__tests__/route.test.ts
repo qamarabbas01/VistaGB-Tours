@@ -43,6 +43,7 @@ function inquiry(overrides: Record<string, unknown> = {}) {
   return {
     name: 'Ada Lovelace',
     email: 'ada@example.com',
+    phone: '+92 300 1234567',
     destination: 'Hunza Valley',
     places: 'Karimabad',
     travelFrom: '2026-09-12',
@@ -104,7 +105,10 @@ describe('POST /api/contact bot controls', () => {
     expect(mail).toHaveBeenCalledWith(
       expect.objectContaining({
         replyTo: 'ada@example.com',
-        text: expect.stringContaining('Ada Lovelace'),
+        text: expect.stringMatching(
+          /Ada Lovelace[\s\S]*Phone: \+92 300 1234567/,
+        ),
+        html: expect.stringContaining('+92 300 1234567'),
       }),
     );
   });
