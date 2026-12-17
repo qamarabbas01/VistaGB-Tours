@@ -61,6 +61,10 @@ body {
   color: var(--glacier);
 }
 
+[dir='rtl'] body {
+  text-align: right;
+}
+
 /* Eyebrow / coordinate-style label */
 .coord-label {
   font-family: var(--font-jetbrains);

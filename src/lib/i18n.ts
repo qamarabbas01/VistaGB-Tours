@@ -27,6 +27,11 @@ const en = {
     light: 'Light theme',
     dark: 'Dark theme',
   },
+  language: {
+    label: 'Language',
+    switchToUrdu: 'Switch to Urdu',
+    switchToEnglish: 'Switch to English',
+  },
   wishlist: {
     save: 'Save to wishlist',
     saved: 'Saved to wishlist',
@@ -70,6 +75,11 @@ const ur: typeof en = {
   theme: {
     light: 'روشن تھیم',
     dark: 'تاریک تھیم',
+  },
+  language: {
+    label: 'زبان',
+    switchToUrdu: 'اردو منتخب کریں',
+    switchToEnglish: 'انگریزی منتخب کریں',
   },
   wishlist: {
     save: 'پسندیدہ میں شامل کریں',

@@ -87,7 +87,7 @@ export default function Navbar() {
             ) : null}
           </Link>
           <ThemeToggle />
-          {/* <LanguageToggle /> */}
+          <LanguageToggle />
           <Link
             href="/book"
             className="hidden rounded-full border border-apricot px-5 py-2 text-sm font-medium text-apricot transition-colors hover:bg-apricot hover:text-ink md:inline-flex"
@@ -135,6 +135,10 @@ export default function Navbar() {
               >
                 {t.nav.wishlist}
               </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="font-body text-base text-ice">{t.language.label}</span>
+              <LanguageToggle />
             </li>
             <li>
               <Link
