@@ -97,6 +97,7 @@ export default function Navbar() {
           <button
             aria-label={t.nav.menu}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
             className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
@@ -114,7 +115,11 @@ export default function Navbar() {
       </div>
 
       {open ? (
-        <nav className="border-t border-teal/20 bg-night px-6 py-4 lg:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label="Main menu"
+          className="border-t border-teal/20 bg-night px-6 py-4 lg:hidden"
+        >
           <ul className="flex flex-col gap-4">
             {links.map((link) => (
               <li key={link.href}>
