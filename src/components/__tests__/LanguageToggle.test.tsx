@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import LanguageToggle from '@/components/LanguageToggle';
 import Navbar from '@/components/Navbar';
+import { HomeHero } from '@/components/home/HomeHero';
 import { renderWithPreferences } from '@/test-utils';
 
 describe('LanguageToggle', () => {
@@ -33,5 +34,24 @@ describe('LanguageToggle', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Toggle menu' }));
 
     expect(screen.getAllByRole('button', { name: 'Switch to Urdu' })).toHaveLength(2);
+  });
+
+  it('updates homepage content when Urdu is selected', () => {
+    renderWithPreferences(
+      <>
+        <LanguageToggle />
+        <HomeHero />
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Urdu' }));
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'دریافت کریں گلگت بلتستان' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'مقامات دریافت کریں' })).toHaveAttribute(
+      'href',
+      '/destinations',
+    );
   });
 });

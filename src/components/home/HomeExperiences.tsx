@@ -1,20 +1,24 @@
+'use client';
+
 import OptimizedImage from '@/components/OptimizedImage';
 import Link from 'next/link';
+import { usePreferences } from '@/components/PreferencesProvider';
 import type { experiences } from '@/data/hero';
 
 type Experience = (typeof experiences)[number];
 
 export function HomeExperiences({ items }: { items: readonly Experience[] }) {
+  const { t } = usePreferences();
+
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <p className="coord-label mb-3">Must See</p>
+        <p className="coord-label mb-3">{t.home.experiences.eyebrow}</p>
         <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight md:text-5xl">
-          Top Experiences
+          {t.home.experiences.title}
         </h2>
         <p className="mt-4 max-w-xl text-ice">
-          Places our travelers ask for again — lakes, forts, meadows, and ridges
-          that stay with you.
+          {t.home.experiences.intro}
         </p>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

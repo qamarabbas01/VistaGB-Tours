@@ -4,7 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -72,7 +72,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const storedTheme = localStorage.getItem(THEME_KEY);
     const storedLocale = localStorage.getItem(LOCALE_KEY);
     const storedCurrency = localStorage.getItem(CURRENCY_KEY);
@@ -203,7 +203,23 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 export function usePreferences() {
   const context = useContext(PreferencesContext);
   if (!context) {
-    throw new Error('usePreferences must be used within PreferencesProvider');
+    const fallbackLocale: Locale = 'en';
+    return {
+      ready: true,
+      theme: 'dark',
+      setTheme: () => undefined,
+      locale: fallbackLocale,
+      setLocale: () => undefined,
+      t: messages[fallbackLocale],
+      currency: 'PKR',
+      setCurrency: () => undefined,
+      wishlist: [],
+      isWishlisted: () => false,
+      toggleWishlist: () => undefined,
+      compare: [],
+      isCompared: () => false,
+      toggleCompare: () => false,
+    } satisfies PreferencesContextValue;
   }
   return context;
 }

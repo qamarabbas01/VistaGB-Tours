@@ -1,30 +1,34 @@
+'use client';
+
 import OptimizedImage from '@/components/OptimizedImage';
 import Button from '@/components/Button';
 import Link from 'next/link';
+import { usePreferences } from '@/components/PreferencesProvider';
 import type { packages } from '@/data/hero';
 
 type TourPackage = (typeof packages)[number];
 
 export function HomePackages({ items }: { items: readonly TourPackage[] }) {
+  const { t } = usePreferences();
+
   return (
     <section id="packages" className="destination-anchor py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="coord-label mb-3">Ready Routes</p>
+            <p className="coord-label mb-3">{t.home.packages.eyebrow}</p>
             <h2 className="font-display text-3xl font-semibold leading-tight md:text-5xl">
-              Tour Packages
+              {t.home.packages.title}
             </h2>
             <p className="mt-4 max-w-xl text-ice">
-              Starting points we tailor to your dates, pace, and the valleys you
-              want most.
+              {t.home.packages.intro}
             </p>
           </div>
           <Link
             href="/contact"
             className="text-sm font-medium text-apricot hover:underline"
           >
-            Request a custom quote →
+            {t.home.packages.custom} →
           </Link>
         </div>
 
@@ -69,7 +73,7 @@ export function HomePackages({ items }: { items: readonly TourPackage[] }) {
                   href="/contact"
                   className="mt-6 inline-block rounded-full border border-ice/30 px-6 py-2 text-center text-sm font-medium text-glacier transition-colors hover:border-apricot hover:text-apricot"
                 >
-                  Enquire
+                  {t.home.packages.enquire}
                 </Button>
               </div>
             </article>

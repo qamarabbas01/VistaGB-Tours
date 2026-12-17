@@ -1,6 +1,9 @@
+'use client';
+
 import OptimizedImage from '@/components/OptimizedImage';
 import Button from '@/components/Button';
 import Link from 'next/link';
+import { usePreferences } from '@/components/PreferencesProvider';
 import { LocationMeta } from '@/components/destination-card/LocationMeta';
 import type { SeasonFeature } from '@/data/seasons';
 import type { RegionDestination } from '@/data/types';
@@ -12,6 +15,8 @@ export function HomeFeaturedSeason({
   season: SeasonFeature;
   destinations: readonly RegionDestination[];
 }) {
+  const { t } = usePreferences();
+
   return (
     <section aria-labelledby="featured-season-heading">
       <div className="relative min-h-[70vh] overflow-hidden md:min-h-[560px]">
@@ -26,7 +31,7 @@ export function HomeFeaturedSeason({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-scrim/70 via-scrim/20 to-transparent" />
 
         <div className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-7xl flex-col justify-end px-6 py-14 md:min-h-[560px] md:px-10 md:py-20">
-          <p className="coord-label mb-3">Featured This Season</p>
+          <p className="coord-label mb-3">{t.home.featured.eyebrow}</p>
           <p className="coord-label mb-4 text-ice">{season.window}</p>
           <h2
             id="featured-season-heading"
@@ -75,7 +80,7 @@ export function HomeFeaturedSeason({
                     bestTime={destination.bestTime}
                   />
                   <span className="mt-4 inline-block text-sm font-medium text-apricot">
-                    Explore →
+                    {t.home.featured.explore} →
                   </span>
                 </div>
               </Link>

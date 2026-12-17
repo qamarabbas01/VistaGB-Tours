@@ -1,3 +1,7 @@
+'use client';
+
+import { usePreferences } from '@/components/PreferencesProvider';
+
 const reasons = [
   {
     title: 'Local Expertise',
@@ -26,29 +30,30 @@ const reasons = [
 ] as const;
 
 export function HomeWhyChoose() {
+  const { t } = usePreferences();
+
   return (
     <section className="bg-slate py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <p className="coord-label mb-3">Why Travel With Us</p>
+        <p className="coord-label mb-3">{t.home.why.eyebrow}</p>
         <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight md:text-5xl">
-          Why Choose VistaGB
+          {t.home.why.title}
         </h2>
         <p className="mt-4 max-w-xl text-ice">
-          Gilgit-Baltistan rewards travelers who go with people who know it.
-          Here&apos;s what that looks like in practice.
+          {t.home.why.intro}
         </p>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-teal/20 bg-teal/10 sm:grid-cols-2 lg:grid-cols-4">
-          {reasons.map((reason) => (
+          {reasons.map((reason, index) => (
             <div key={reason.title} className="bg-slate p-8">
               <span className="font-display text-2xl italic text-apricot">
                 {reason.mark}
               </span>
               <h3 className="mt-5 font-display text-xl font-semibold text-glacier">
-                {reason.title}
+                {t.home.why.reasons[index].title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-ice">
-                {reason.detail}
+                {t.home.why.reasons[index].detail}
               </p>
             </div>
           ))}

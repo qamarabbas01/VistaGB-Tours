@@ -1,7 +1,12 @@
+'use client';
+
 import OptimizedImage from '@/components/OptimizedImage';
 import Button from '@/components/Button';
+import { usePreferences } from '@/components/PreferencesProvider';
 
 export function HomeHero() {
+  const { t } = usePreferences();
+
   return (
     <section
       aria-labelledby="home-hero-heading"
@@ -20,33 +25,32 @@ export function HomeHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
         <p className="coord-label rise-in mb-6">
-          35.8°N · 75.5°E · KARAKORAM RANGE
+          {t.home.hero.eyebrow}
         </p>
         <h1
           id="home-hero-heading"
           className="rise-in rise-in-delay-1 max-w-4xl font-display text-5xl font-semibold leading-[1.08] text-glacier md:text-7xl"
         >
-          Discover{' '}
+          {t.home.hero.title}{' '}
           <span className="mt-2 block text-4xl italic text-apricot md:text-6xl">
-            Gilgit-Baltistan
+            {t.home.hero.subtitle}
           </span>
         </h1>
         <p className="rise-in rise-in-delay-2 mt-6 max-w-2xl text-pretty text-base leading-relaxed text-ice md:text-lg">
-          Explore destinations, plan your journey, discover hidden places, and
-          experience the mountains.
+          {t.home.hero.intro}
         </p>
         <div className="rise-in rise-in-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:mt-10">
           <Button
             href="/destinations"
             className="rounded-full bg-apricot px-8 py-3 text-center text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
           >
-            Explore Destinations
+            {t.home.hero.explore}
           </Button>
           <Button
             href="/book"
             className="rounded-full border border-ice/40 px-8 py-3 text-center text-sm font-medium text-glacier transition-colors hover:scale-100 hover:border-apricot hover:text-apricot"
           >
-            Plan Your Trip
+            {t.home.hero.plan}
           </Button>
         </div>
       </div>

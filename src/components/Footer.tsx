@@ -1,8 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { FOOTER_COLUMNS } from '@/components/footer/nav';
 import { contact } from '@/config/contact';
 import { getSocialLinks } from '@/config/site';
+import { usePreferences } from '@/components/PreferencesProvider';
 
 function FooterLink({
   href,
@@ -37,6 +40,7 @@ function FooterLink({
 
 export default function Footer() {
   const social = getSocialLinks();
+  const { t } = usePreferences();
 
   return (
     <footer className="border-t border-teal/20 bg-slate">
@@ -49,7 +53,7 @@ export default function Footer() {
               </p>
             </Link>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-ice md:mt-3">
-              Discover Gilgit-Baltistan.
+              {t.footer.intro}
             </p>
           </div>
 

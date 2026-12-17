@@ -1,6 +1,9 @@
+'use client';
+
 import OptimizedImage from '@/components/OptimizedImage';
 import Link from 'next/link';
 import { LocationMeta } from '@/components/destination-card/LocationMeta';
+import { usePreferences } from '@/components/PreferencesProvider';
 import type { RegionDestination } from '@/data/types';
 
 export function HomePopularDestinations({
@@ -8,25 +11,26 @@ export function HomePopularDestinations({
 }: {
   destinations: readonly RegionDestination[];
 }) {
+  const { t } = usePreferences();
+
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="coord-label mb-3">On The Map</p>
+            <p className="coord-label mb-3">{t.home.popular.eyebrow}</p>
             <h2 className="font-display text-3xl font-semibold leading-tight md:text-5xl">
-              Popular Destinations
+              {t.home.popular.title}
             </h2>
             <p className="mt-4 max-w-xl text-ice">
-              Valleys and plateaus that define a first — or fiftieth — journey
-              through the Karakoram.
+              {t.home.popular.intro}
             </p>
           </div>
           <Link
             href="/destinations"
             className="hidden text-sm font-medium text-apricot hover:underline md:inline"
           >
-            View all destinations →
+            {t.home.popular.viewAll} →
           </Link>
         </div>
 
@@ -56,7 +60,7 @@ export function HomePopularDestinations({
                   bestTime={dest.bestTime}
                 />
                 <span className="mt-auto inline-block pt-5 text-sm font-medium text-apricot">
-                  Explore →
+                  {t.home.popular.explore} →
                 </span>
               </div>
             </Link>
@@ -67,7 +71,7 @@ export function HomePopularDestinations({
             href="/destinations"
             className="rounded-full bg-apricot px-6 py-2 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
           >
-            View all destinations
+            {t.home.popular.viewAll}
           </Link>
         </div>
       </div>

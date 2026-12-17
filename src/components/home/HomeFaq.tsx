@@ -1,22 +1,31 @@
+'use client';
+
 import Button from '@/components/Button';
 import { LazyFaqAccordion } from '@/components/lazy/FaqAccordion';
+import { usePreferences } from '@/components/PreferencesProvider';
 import type { faqs } from '@/data/hero';
 
 type Faq = (typeof faqs)[number];
 
 export function HomeFaq({ items }: { items: readonly Faq[] }) {
+  const { t, locale } = usePreferences();
+  const localizedItems =
+    locale === 'ur'
+      ? t.home.faq.items
+      : items.map((item) => ({ question: item.question, answer: item.answer }));
+
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
-        <p className="coord-label mb-3">Before You Go</p>
+        <p className="coord-label mb-3">{t.home.faq.eyebrow}</p>
         <h2 className="font-display text-3xl font-semibold leading-tight md:text-5xl">
-          Frequently Asked Questions
+          {t.home.faq.title}
         </h2>
         <p className="mt-4 text-ice">
-          Practical answers for planning your first Gilgit-Baltistan trip.
+          {t.home.faq.intro}
         </p>
         <div className="mt-12">
-          <LazyFaqAccordion items={items} />
+          <LazyFaqAccordion items={localizedItems} />
         </div>
       </div>
     </section>
@@ -24,6 +33,8 @@ export function HomeFaq({ items }: { items: readonly Faq[] }) {
 }
 
 export function HomeCta() {
+  const { t } = usePreferences();
+
   return (
     <section className="relative overflow-hidden bg-slate py-20 md:py-28">
       <div
@@ -34,26 +45,25 @@ export function HomeCta() {
         }}
       />
       <div className="relative mx-auto max-w-3xl px-6 text-center md:px-10">
-        <p className="coord-label mb-4">Ready When You Are</p>
+        <p className="coord-label mb-4">{t.home.cta.eyebrow}</p>
         <h2 className="font-display text-3xl font-semibold leading-tight md:text-5xl">
-          Your journey through the Karakoram starts with one message.
+          {t.home.cta.title}
         </h2>
         <p className="mt-4 text-ice">
-          Tell us your dates and the valleys you&apos;re curious about —
-          we&apos;ll build a route around them.
+          {t.home.cta.intro}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
             href="/book"
             className="inline-block rounded-full bg-apricot px-8 py-3 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
           >
-            Request dates
+            {t.home.cta.request}
           </Button>
           <Button
             href="/destinations"
             className="inline-block rounded-full border border-ice/40 px-8 py-3 text-sm font-medium text-glacier transition-colors hover:border-apricot hover:text-apricot"
           >
-            Browse Destinations
+            {t.home.cta.browse}
           </Button>
         </div>
       </div>
