@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import LanguageToggle from '@/components/LanguageToggle';
 import ThemeToggle from '@/components/ThemeToggle';
 import { usePreferences } from '@/components/PreferencesProvider';
 
@@ -87,7 +86,6 @@ export default function Navbar() {
             ) : null}
           </Link>
           <ThemeToggle />
-          {/* <LanguageToggle /> */}
           <Link
             href="/book"
             className="hidden rounded-full border border-apricot px-5 py-2 text-sm font-medium text-apricot transition-colors hover:bg-apricot hover:text-ink md:inline-flex"
