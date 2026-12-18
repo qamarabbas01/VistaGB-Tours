@@ -372,7 +372,7 @@ export default function AboutPage() {
           className="object-cover opacity-30"
           aria-hidden
         />
-        <div className="absolute inset-0 bg-night/80" />
+        <div className="absolute inset-0 bg-scrim/80" />
         <div className="relative mx-auto max-w-3xl px-6 text-center md:px-10">
           <p className="coord-label mb-4">Ready When You Are</p>
           <h2 className="font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
