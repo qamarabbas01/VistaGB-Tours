@@ -24,14 +24,14 @@ export function HomeHero() {
         </p>
         <h1
           id="home-hero-heading"
-          className="rise-in rise-in-delay-1 max-w-4xl font-display text-5xl font-semibold leading-[1.08] text-glacier md:text-7xl"
+          className="rise-in rise-in-delay-1 max-w-4xl font-display text-5xl font-semibold leading-[1.08] text-white md:text-7xl"
         >
           Discover{' '}
           <span className="mt-2 block text-4xl italic text-apricot md:text-6xl">
             Gilgit-Baltistan
           </span>
         </h1>
-        <p className="rise-in rise-in-delay-2 mt-6 max-w-2xl text-pretty text-base leading-relaxed text-ice md:text-lg">
+        <p className="rise-in rise-in-delay-2 mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/80 md:text-lg">
           Explore destinations, plan your journey, discover hidden places, and
           experience the mountains.
         </p>
@@ -44,7 +44,7 @@ export function HomeHero() {
           </Button>
           <Button
             href="/book"
-            className="rounded-full border border-ice/40 px-8 py-3 text-center text-sm font-medium text-glacier transition-colors hover:scale-100 hover:border-apricot hover:text-apricot"
+            className="rounded-full border border-white/40 px-8 py-3 text-center text-sm font-medium text-white transition-colors hover:scale-100 hover:border-apricot hover:text-apricot"
           >
             Plan Your Trip
           </Button>

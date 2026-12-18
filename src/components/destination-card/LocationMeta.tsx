@@ -9,11 +9,24 @@ type Props = {
   altitude: string;
   region: string;
   bestTime: string;
+  onImage?: boolean;
 };
 
-function MetaIcon({ children }: { children: ReactNode }) {
+function MetaIcon({
+  children,
+  onImage,
+}: {
+  children: ReactNode;
+  onImage: boolean;
+}) {
   return (
-    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-teal/25 bg-night/50 text-apricot">
+    <span
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-apricot ${
+        onImage
+          ? 'border-white/25 bg-scrim/60'
+          : 'border-teal/25 bg-night/50'
+      }`}
+    >
       {children}
     </span>
   );
@@ -77,7 +90,12 @@ function SunIcon() {
   );
 }
 
-export function LocationMeta({ altitude, region, bestTime }: Props) {
+export function LocationMeta({
+  altitude,
+  region,
+  bestTime,
+  onImage = false,
+}: Props) {
   const items = [
     {
       key: 'altitude',
@@ -101,9 +119,11 @@ export function LocationMeta({ altitude, region, bestTime }: Props) {
       {items.map((item) => (
         <li
           key={item.key}
-          className="flex items-center gap-2.5 text-sm text-ice"
+          className={`flex items-center gap-2.5 text-sm ${
+            onImage ? 'text-white/80' : 'text-ice'
+          }`}
         >
-          <MetaIcon>{item.icon}</MetaIcon>
+          <MetaIcon onImage={onImage}>{item.icon}</MetaIcon>
           <span>{item.label}</span>
         </li>
       ))}

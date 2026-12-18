@@ -21,8 +21,11 @@ describe('HomeFeaturedSeason', () => {
       screen.getByRole('heading', { name: 'Autumn in GB' }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole('heading', { name: 'Autumn in GB' }),
+    ).toHaveClass('text-white');
+    expect(
       screen.getByText(/golden valleys of hunza, nagar and skardu/i),
-    ).toBeInTheDocument();
+    ).toHaveClass('text-white/80');
     expect(
       screen.getByRole('link', { name: 'Plan your autumn trip' }),
     ).toHaveAttribute('href', '/book');
@@ -31,6 +34,7 @@ describe('HomeFeaturedSeason', () => {
       '/destinations/hunza-valley',
     );
     expect(screen.getByText('2,400m')).toBeInTheDocument();
+    expect(screen.getByText('2,400m').closest('li')).toHaveClass('text-white/80');
     expect(screen.getByText('Hunza, Gilgit-Baltistan')).toBeInTheDocument();
     expect(screen.getByText('Best: Apr–Oct')).toBeInTheDocument();
   });

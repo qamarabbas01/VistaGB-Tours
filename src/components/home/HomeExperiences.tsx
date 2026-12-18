@@ -41,10 +41,10 @@ export function HomeExperiences({ items }: { items: readonly Experience[] }) {
               <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="coord-label mb-2">{item.region}</p>
-                <h3 className="font-display text-2xl font-semibold text-glacier md:text-3xl">
+                <h3 className="font-display text-2xl font-semibold text-white md:text-3xl">
                   {item.name}
                 </h3>
-                <p className="mt-1 text-sm text-ice">{item.tagline}</p>
+                <p className="mt-1 text-sm text-white/80">{item.tagline}</p>
               </div>
             </Link>
           ))}

@@ -28,14 +28,14 @@ export default function NotFound() {
         <p className="coord-label mb-6">404</p>
         <h1
           id="not-found-heading"
-          className="max-w-4xl font-display text-4xl font-semibold leading-[1.08] text-glacier md:text-6xl"
+          className="max-w-4xl font-display text-4xl font-semibold leading-[1.08] text-white md:text-6xl"
         >
           Lost in the{' '}
           <span className="mt-2 block text-3xl italic text-apricot md:text-5xl">
             mountains?
           </span>
         </h1>
-        <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ice md:text-lg">
+        <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/80 md:text-lg">
           We couldn&apos;t find this place.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:mt-10">
@@ -47,7 +47,7 @@ export default function NotFound() {
           </Button>
           <Button
             href="/"
-            className="rounded-full border border-ice/40 px-8 py-3 text-center text-sm font-medium text-glacier transition-colors hover:scale-100 hover:border-apricot hover:text-apricot"
+            className="rounded-full border border-white/40 px-8 py-3 text-center text-sm font-medium text-white transition-colors hover:scale-100 hover:border-apricot hover:text-apricot"
           >
             Go Home
           </Button>
