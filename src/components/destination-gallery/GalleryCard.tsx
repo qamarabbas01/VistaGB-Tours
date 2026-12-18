@@ -47,15 +47,15 @@ export function GalleryCard({
             {GALLERY_CATEGORY_LABELS[image.category]}
           </p>
         ) : null}
-        <p className="font-display text-base font-semibold text-glacier md:text-lg">
+        <p className="font-display text-base font-semibold text-white md:text-lg">
           {image.title}
         </p>
         {image.caption ? (
-          <p className="coord-label mt-1.5 text-[0.65rem] text-ice">
+          <p className="coord-label mt-1.5 text-[0.65rem] text-white/80">
             {image.caption}
           </p>
         ) : null}
-        <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-ice/70 opacity-0 transition-opacity group-hover:opacity-100">
+        <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-white/70 opacity-0 transition-opacity group-hover:opacity-100">
           View full size
         </p>
       </div>

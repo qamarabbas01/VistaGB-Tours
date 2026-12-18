@@ -108,14 +108,14 @@ export function HomeExploreByExperience() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/55 to-scrim/20" />
               <div className="relative flex h-full min-h-[220px] flex-col justify-between p-4 md:min-h-[260px] md:p-6">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ice/30 bg-scrim/40 text-apricot backdrop-blur-sm">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-scrim/40 text-apricot backdrop-blur-sm">
                   <ExperienceIcon slug={category.slug} />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-semibold text-glacier md:text-2xl">
+                  <h3 className="font-display text-xl font-semibold text-white md:text-2xl">
                     {category.name}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ice md:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-white/80 md:text-sm">
                     {category.tagline}
                   </p>
                 </div>

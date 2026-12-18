@@ -39,10 +39,10 @@ export function HomeActivities({ items }: { items: readonly Activity[] }) {
               <div className="absolute inset-0 bg-gradient-to-r from-scrim via-scrim/75 to-scrim/20" />
               <div className="relative flex h-full min-h-[280px] flex-col justify-end p-8">
                 <p className="coord-label mb-3">{activity.mark}</p>
-                <h3 className="font-display text-3xl font-semibold text-glacier">
+                <h3 className="font-display text-3xl font-semibold text-white">
                   {activity.title}
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-ice">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80">
                   {activity.detail}
                 </p>
               </div>

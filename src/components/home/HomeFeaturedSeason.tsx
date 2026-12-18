@@ -27,14 +27,14 @@ export function HomeFeaturedSeason({
 
         <div className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-7xl flex-col justify-end px-6 py-14 md:min-h-[560px] md:px-10 md:py-20">
           <p className="coord-label mb-3">Featured This Season</p>
-          <p className="coord-label mb-4 text-ice">{season.window}</p>
+          <p className="coord-label mb-4">{season.window}</p>
           <h2
             id="featured-season-heading"
-            className="max-w-3xl font-display text-4xl font-semibold leading-tight text-glacier md:text-6xl"
+            className="max-w-3xl font-display text-4xl font-semibold leading-tight text-white md:text-6xl"
           >
             {season.label}
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ice md:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
             {season.intro}
           </p>
           <div className="mt-8">
@@ -66,13 +66,14 @@ export function HomeFeaturedSeason({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/70 to-scrim/20" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <h3 className="font-display text-2xl font-semibold text-glacier">
+                  <h3 className="font-display text-2xl font-semibold text-white">
                     {destination.name}
                   </h3>
                   <LocationMeta
                     altitude={destination.altitude}
                     region={destination.region}
                     bestTime={destination.bestTime}
+                    onImage
                   />
                   <span className="mt-4 inline-block text-sm font-medium text-apricot">
                     Explore →

@@ -100,10 +100,10 @@ export default async function ContactPage() {
           ) : (
             <p className="coord-label mb-3">Contact</p>
           )}
-          <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-glacier md:text-6xl">
+          <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-white md:text-6xl">
             Plan Your Trip
           </h1>
-          <p className="mt-4 max-w-xl text-ice">
+          <p className="mt-4 max-w-xl text-white/80">
             Tell us where you want to go and when — we&apos;ll reply with a
             route, timeline, and price built around the Karakoram.
           </p>
